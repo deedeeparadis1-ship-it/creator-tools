@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Generic Hook Swipe File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF7EC; --paper:#FFFDF8; --card:#FFFFFF;
+    --ink:#34243F; --ink-soft:#6E5F80; --line:#EBE0D4;
+    --blue:#6E8FD6; --blue-tint:#EAF0FB; --blue-bd:#C9D8F4;
+    --green:#2FA56F; --green-tint:#E4F6EE; --green-bd:#BCE6D2;
+    --yellow:#E8A91C; --yellow-tint:#FFF3D4; --yellow-bd:#F3DFA0;
+    --coral:#FF6F91; --coral-tint:#FFE7ED; --coral-bd:#F8C9D6;
+    --purple:#9C63D1; --purple-tint:#F3E9FB; --purple-bd:#E0CBF2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.6;background:var(--cream);background-image:linear-gradient(rgba(110,95,128,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(110,95,128,.05) 1px, transparent 1px);background-size:34px 34px;-webkit-font-smoothing:antialiased;}
+  .serif{font-family:"Fraunces",Georgia,serif;}
+  .label{font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--ink-soft);}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(255,247,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .hbar{max-width:1080px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:16px;}
+  .mark{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--coral),var(--purple));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(156,99,209,.28);font-size:20px;}
+  .htext h1{font-family:"Fraunces",serif;font-weight:600;font-size:20px;line-height:1.1;color:var(--ink);}
+  .htext .label{margin-top:2px;display:block;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  .hero{padding:56px 0 36px;}
+  .hero .label{color:var(--purple);}
+  .hero h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.06;margin:14px 0 16px;max-width:16ch;}
+  .hero h2 em{font-style:italic;color:var(--coral);}
+  .hero p{font-size:18px;color:var(--ink-soft);max-width:64ch;}
+  .hero .howto{margin-top:20px;font-size:15px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;max-width:64ch;}
+  .hero .howto b{color:var(--ink);}
+
+  .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0 40px;position:sticky;top:73px;background:var(--cream);z-index:40;}
+  @media (max-width:760px){.catgrid{grid-template-columns:repeat(2,1fr);}}
+  .catgrid a{font-family:"IBM Plex Mono",monospace;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px;color:var(--ink-soft);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 12px;text-align:center;transition:.15s;}
+  .catgrid a:hover{color:var(--coral);border-color:var(--coral-bd);background:var(--coral-tint);}
+
+  section.block{padding:46px 0 8px;scroll-margin-top:150px;}
+  .sec-head{max-width:760px;margin-bottom:22px;}
+  .sec-head .label{}
+  .sec-head h3{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:8px 0 8px;}
+  .sec-head p{font-size:16px;color:var(--ink-soft);max-width:64ch;}
+
+  .hooklist{display:flex;flex-direction:column;gap:10px;}
+  .hook{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 14px rgba(58,42,79,.05);}
+  .hook p{font-family:"Fraunces",serif;font-weight:500;font-size:17px;color:var(--ink);}
+  .hook p .fill{color:var(--coral);font-style:italic;}
+  .copybtn{flex:0 0 auto;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);background:var(--purple-tint);border:1px solid var(--purple-bd);border-radius:999px;padding:9px 14px;cursor:pointer;transition:.15s;white-space:nowrap;}
+  .copybtn:hover{background:var(--purple);color:#fff;}
+  .copybtn.done{background:var(--green);border-color:var(--green);color:#fff;}
+
+  .tint-coral .sec-head .label{color:var(--coral);}
+  .tint-purple .sec-head .label{color:var(--purple);}
+  .tint-green .sec-head .label{color:var(--green);}
+  .tint-blue .sec-head .label{color:var(--blue);}
+  .tint-yellow .sec-head .label{color:var(--yellow);}
+
+  footer{padding:60px 0 90px;text-align:center;}
+  footer .label{color:var(--ink-soft);}
+  footer p{margin-top:8px;font-size:14px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbar">
+    <div class="mark">🎣</div>
+    <div class="htext">
+      <h1>The Generic Hook Swipe File</h1>
+      <span class="label">Confident Creator Circle</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="label">Works for any video, any niche</span>
+    <h2>43 hooks you can <em>swipe</em> for your next video.</h2>
+    <p>These aren't niche-specific. Every one has a fill-in-the-blank spot so you can drop in your own topic. Pick the category that fits what your video is about, grab a line, and make it yours.</p>
+    <div class="howto"><b>How to use this:</b> read your hook out loud before you hit record. If it doesn't sound like something you'd actually say to a friend, tweak the wording until it does. A hook that sounds stiff won't land, no matter how good the formula is.</div>
+  </div>
+
+  <div class="catgrid">
+    <a href="#curiosity">Curiosity Gap</a>
+    <a href="#problem">Problem Callout</a>
+    <a href="#promise">Bold Promise</a>
+    <a href="#contrarian">Contrarian</a>
+    <a href="#tested">I Tested It</a>
+    <a href="#numbered">Numbered List</a>
+    <a href="#question">Direct Question</a>
+    <a href="#relatable">If You...</a>
+    <a href="#story">Story Open</a>
+    <a href="#warning">Warning</a>
+    <a href="#proof">Social Proof</a>
+    <a href="#versus">Comparison</a>
+  </div>
+
+  <section class="block tint-coral" id="curiosity">
+    <div class="sec-head">
+      <span class="label">01 · Curiosity Gap</span>
+      <h3>Open a loop they need closed</h3>
+      <p>These work because the brain doesn't like unfinished information. Tease the gap, don't fill it yet.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>The <span class="fill">[thing]</span> nobody tells you about <span class="fill">[topic]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>I tried <span class="fill">[thing]</span> for <span class="fill">[time period]</span> and here's what actually happened.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>This one <span class="fill">[tool / trick / habit]</span> changed how I <span class="fill">[do X]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>What I wish someone had told me before I <span class="fill">[action]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>The real reason <span class="fill">[common belief]</span> is wrong.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>There's a <span class="fill">[number]</span>-second trick that <span class="fill">[result]</span>.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-purple" id="problem">
+    <div class="sec-head">
+      <span class="label">02 · Problem Callout</span>
+      <h3>Mirror their exact pain</h3>
+      <p>Name the frustration so specifically they feel seen in the first three seconds.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>If you've ever <span class="fill">[struggled with X]</span>, this is for you.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>You're not <span class="fill">[doing X]</span> wrong. You're just missing <span class="fill">[thing]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p><span class="fill">[Common frustration]</span>? Here's what's actually going on.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>Stop <span class="fill">[common mistake]</span> before you <span class="fill">[consequence]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>This is why <span class="fill">[common approach]</span> isn't working for you.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-green" id="promise">
+    <div class="sec-head">
+      <span class="label">03 · Bold Promise</span>
+      <h3>Tell them exactly what they'll walk away with</h3>
+      <p>Specific and time-bound beats vague every time.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>By the end of this video, you'll know exactly how to <span class="fill">[result]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>I'm going to show you how to <span class="fill">[result]</span> in <span class="fill">[timeframe]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>Here's the fastest way to <span class="fill">[result]</span> without <span class="fill">[common obstacle]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>In the next <span class="fill">[X]</span> minutes, I'll walk you through <span class="fill">[result]</span>.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-blue" id="contrarian">
+    <div class="sec-head">
+      <span class="label">04 · Contrarian / Myth-Bust</span>
+      <h3>Push against the popular advice</h3>
+      <p>Use when you genuinely disagree with the common wisdom in your space. Pattern interrupts stop the scroll.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>Everyone tells you to <span class="fill">[common advice]</span>. Here's why that's wrong.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p><span class="fill">[Popular belief]</span> is a myth. Here's what actually works.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>Stop <span class="fill">[common advice]</span>. Do this instead.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>I used to believe <span class="fill">[X]</span>. I was wrong, and here's why.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-yellow" id="tested">
+    <div class="sec-head">
+      <span class="label">05 · I Tested It</span>
+      <h3>Let them skip the trial and error</h3>
+      <p>Positions you as the one who already did the work so they don't have to.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>I spent <span class="fill">[time / money]</span> on <span class="fill">[thing]</span> so you don't have to.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>I tested <span class="fill">[X options]</span> so you know exactly which one to pick.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>I made every mistake with <span class="fill">[topic]</span> so you don't have to.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-coral" id="numbered">
+    <div class="sec-head">
+      <span class="label">06 · Numbered List Tease</span>
+      <h3>Give them a reason to stay for the full count</h3>
+      <p>Numbers set clear expectations and make a video feel scannable, even to new viewers.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p><span class="fill">[Number]</span> things I wish I knew before I <span class="fill">[action]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>Here are <span class="fill">[number]</span> ways to <span class="fill">[result]</span>, starting today.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p><span class="fill">[Number]</span> mistakes that are quietly killing your <span class="fill">[goal]</span>.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-purple" id="question">
+    <div class="sec-head">
+      <span class="label">07 · Direct Question</span>
+      <h3>Ask the thing they're already asking themselves</h3>
+      <p>Works best when the question is one your exact viewer has actually said out loud.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>Ever wonder why <span class="fill">[common experience]</span> happens?</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>What if <span class="fill">[common problem]</span> wasn't actually your fault?</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>Have you ever tried <span class="fill">[X]</span> and it just... didn't work?</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-green" id="relatable">
+    <div class="sec-head">
+      <span class="label">08 · "If You..." Relatability</span>
+      <h3>Speak straight to your exact viewer</h3>
+      <p>The more specific the "if," the more it feels like you're talking to one person, not a crowd.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>If you're over <span class="fill">[age]</span> and thinking about <span class="fill">[goal]</span>, watch this first.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>If <span class="fill">[specific situation]</span>, this changes everything.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>If you've been putting off <span class="fill">[action]</span> because of <span class="fill">[fear]</span>, this is your sign.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-blue" id="story">
+    <div class="sec-head">
+      <span class="label">09 · Story Cold Open</span>
+      <h3>Drop them into a moment, not a topic</h3>
+      <p>Start mid-scene. Save the lesson and the "how" for after the hook has landed.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p><span class="fill">[Time period]</span> ago, I <span class="fill">[situation]</span>. Today, <span class="fill">[result]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>I almost quit <span class="fill">[thing]</span> because of <span class="fill">[obstacle]</span>. Here's what changed.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>This started as a <span class="fill">[small thing]</span> and turned into <span class="fill">[bigger outcome]</span>.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-yellow" id="warning">
+    <div class="sec-head">
+      <span class="label">10 · Warning</span>
+      <h3>Flag the mistake before they make it</h3>
+      <p>Loss aversion is a strong pull. Use honestly, for a real risk, not manufactured drama.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>Don't <span class="fill">[common action]</span> until you watch this.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>This mistake cost me <span class="fill">[consequence]</span>. Don't make it too.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>If you're doing <span class="fill">[common practice]</span>, stop right now.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-coral" id="proof">
+    <div class="sec-head">
+      <span class="label">11 · Social Proof / Result</span>
+      <h3>Lead with the outcome</h3>
+      <p>Concrete before-and-after numbers build instant credibility, even in a short hook.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p>This is how I went from <span class="fill">[before state]</span> to <span class="fill">[after state]</span>.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>In <span class="fill">[timeframe]</span>, I <span class="fill">[result]</span>. Here's exactly how.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p><span class="fill">[Number]</span> people have used this to <span class="fill">[result]</span>. Here's the method.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="block tint-purple" id="versus">
+    <div class="sec-head">
+      <span class="label">12 · Comparison / Versus</span>
+      <h3>Let two options do the tension for you</h3>
+      <p>Great for decision-paralysis topics, where viewers just want someone to make the call for them.</p>
+    </div>
+    <div class="hooklist">
+      <div class="hook"><p><span class="fill">[Option A]</span> vs <span class="fill">[Option B]</span>: which one actually <span class="fill">[result]</span>?</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>I tried both <span class="fill">[A]</span> and <span class="fill">[B]</span> so you don't have to guess.</p><button class="copybtn">Copy</button></div>
+      <div class="hook"><p>Here's what nobody tells you about <span class="fill">[A]</span> vs <span class="fill">[B]</span>.</p><button class="copybtn">Copy</button></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="label">Confident Creator Circle</span>
+    <p>Hooks get someone to stay for 3 seconds. Your content keeps them for 30. Don't over-promise in the hook what the video can't deliver.</p>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.copybtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var text = btn.previousElementSibling.innerText;
+    navigator.clipboard.writeText(text).then(function(){
+      var original = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('done');
+      setTimeout(function(){
+        btn.textContent = original;
+        btn.classList.remove('done');
+      }, 1400);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
