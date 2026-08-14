@@ -7,18 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --coral: #f47c7c;
-    --coral-light: #fdf0f0;
-    --coral-border: #f9c8c8;
-    --brown: #c5a073;
-    --brown-light: #fdf6ec;
-    --cream: #f3ead0;
-    --dark: #406c79;
-    --dark-hover: #2d4f59;
-    --mid: #688a93;
-    --light: #dae5ea;
-    --card-bg: #fffdf8;
-    --page-bg: #faf7f0;
+    --coral: #FF6B4A;
+    --coral-light: #FFF1EC;
+    --coral-border: #FFD2BE;
+    --brown: #E0507A;
+    --brown-light: #FDEEF2;
+    --cream: #FDE8D6;
+    --dark: #C2255C;
+    --dark-hover: #8F1745;
+    --mid: #B15A7D;
+    --light: #F6D3DC;
+    --card-bg: #FFFBF7;
+    --page-bg: #FFF8F2;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'DM Sans', sans-serif; background: var(--page-bg); color: var(--dark-hover); padding: 2rem 1rem 4rem; }
@@ -26,7 +26,7 @@
 
   /* HERO */
   .hero { background: var(--dark); border-radius: 16px; padding: 2.5rem 2rem; text-align: center; margin-bottom: 2rem; }
-  .hero-badge { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--coral); background: rgba(244,124,124,0.15); border: 1px solid rgba(244,124,124,0.3); padding: 5px 16px; border-radius: 99px; margin-bottom: 1rem; }
+  .hero-badge { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--coral); background: rgba(255,107,74,0.15); border: 1px solid rgba(255,107,74,0.3); padding: 5px 16px; border-radius: 99px; margin-bottom: 1rem; }
   .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 400; color: white; line-height: 1.2; margin-bottom: 0.6rem; }
   .hero h1 em { color: var(--coral); font-style: italic; }
   .hero p { font-size: 14px; color: var(--light); line-height: 1.7; max-width: 500px; margin: 0 auto; }
@@ -58,13 +58,13 @@
   .grid-header:first-child { text-align: left; padding-left: 10px; border-radius: 0; }
   .grid-header:last-child { border-right: none; }
 
-  .time-label { padding: 8px 10px; font-size: 12px; color: var(--mid); border-bottom: 1px solid #f0ece4; border-right: 1px solid #f0ece4; background: var(--cream); display: flex; align-items: center; font-weight: 500; }
-  .time-cell { border-bottom: 1px solid #f0ece4; border-right: 1px solid #f0ece4; position: relative; min-height: 38px; }
+  .time-label { padding: 8px 10px; font-size: 12px; color: var(--mid); border-bottom: 1px solid #f5dfe3; border-right: 1px solid #f5dfe3; background: var(--cream); display: flex; align-items: center; font-weight: 500; }
+  .time-cell { border-bottom: 1px solid #f5dfe3; border-right: 1px solid #f5dfe3; position: relative; min-height: 38px; }
   .time-cell:last-child { border-right: none; }
   .time-cell input { width: 100%; height: 100%; min-height: 38px; border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--dark-hover); padding: 4px 5px; outline: none; resize: none; text-align: center; cursor: pointer; }
-  .time-cell input:focus { background: rgba(244,124,124,0.06); }
-  .time-cell.content-block input { background: rgba(64,108,121,0.08); }
-  .time-cell.content-block input:focus { background: rgba(64,108,121,0.14); }
+  .time-cell input:focus { background: rgba(255,107,74,0.06); }
+  .time-cell.content-block input { background: rgba(194,37,92,0.08); }
+  .time-cell.content-block input:focus { background: rgba(194,37,92,0.14); }
 
   /* TOTALS */
   .totals-card { background: var(--card-bg); border: 1px solid var(--light); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.25rem; }
@@ -112,9 +112,9 @@
   }
   @media print {
     body { background: white; padding: 1rem; }
-    .hero { background: #406c79 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .audit-head { background: #406c79 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .schedule-card { background: #406c79 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hero { background: #C2255C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .audit-head { background: #C2255C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .schedule-card { background: #C2255C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
@@ -122,9 +122,9 @@
 <div class="container">
 
   <div class="hero">
-    <div class="hero-badge">7-Day YouTube Challenge — Bonus Resource</div>
-    <h1>Find your <em>content hours.</em></h1>
-    <p>A one-week time audit to discover where your time is actually going — and carve out a realistic content schedule that fits your real life.</p>
+    <div class="hero-badge">Before You Pick A Niche — Free Worksheet</div>
+    <h1>Find your <em>content hours</em> first.</h1>
+    <p>Before you pick a niche, figure out what your life can actually handle. This one-week time audit shows you where your time is really going, so you can build a content plan you'll actually keep.</p>
   </div>
 
   <div class="how-card">
@@ -464,7 +464,7 @@
     <h3>My content commitment</h3>
     <p>Write your posting schedule here and say it out loud. Then put it in your calendar and treat it like a meeting with yourself.</p>
     <input class="promise-input" type="text" placeholder="I will post one video every ________ starting ________" />
-    <div class="footer-note">Created with love by Dee Dee Paradis &nbsp;•&nbsp; 7-Day YouTube Challenge</div>
+    <div class="footer-note">Created with love by Dee Dee Paradis</div>
   </div>
 
 </div>
