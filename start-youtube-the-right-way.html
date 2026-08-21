@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start YouTube The Right Way</title>
+<meta name="description" content="A free interactive 5-phase checklist to start a YouTube channel the right way, from the YouTube Accelerator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --orange: #F2622C;
+    --orange-strong: #E14E1A;
+    --pink: #D2417D;
+    --pink-strong: #B72C66;
+    --bg: #FFF7F3;
+    --surface: #FFFFFF;
+    --surface-raised: #FFFBF9;
+    --text: #2A1A16;
+    --muted: #8A6F68;
+    --border: #F2DED4;
+    --callout-orange-bg: #FFF0E6;
+    --callout-orange-border: var(--orange);
+    --callout-pink-bg: #FDEAF1;
+    --callout-pink-border: var(--pink);
+    --shadow: 0 1px 2px rgba(42, 26, 22, 0.04), 0 8px 24px -12px rgba(42, 26, 22, 0.12);
+    --focus-ring: #B72C66;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --orange: #FF7D49;
+      --orange-strong: #FF9468;
+      --pink: #EF6FA6;
+      --pink-strong: #F58BB8;
+      --bg: #1D1113;
+      --surface: #29181C;
+      --surface-raised: #301D21;
+      --text: #FBEAE1;
+      --muted: #C9A79D;
+      --border: #402329;
+      --callout-orange-bg: #35211A;
+      --callout-orange-border: var(--orange);
+      --callout-pink-bg: #351B26;
+      --callout-pink-border: var(--pink);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 28px -12px rgba(0, 0, 0, 0.5);
+      --focus-ring: #FF9468;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --orange: #FF7D49;
+    --orange-strong: #FF9468;
+    --pink: #EF6FA6;
+    --pink-strong: #F58BB8;
+    --bg: #1D1113;
+    --surface: #29181C;
+    --surface-raised: #301D21;
+    --text: #FBEAE1;
+    --muted: #C9A79D;
+    --border: #402329;
+    --callout-orange-bg: #35211A;
+    --callout-orange-border: var(--orange);
+    --callout-pink-bg: #351B26;
+    --callout-pink-border: var(--pink);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 28px -12px rgba(0, 0, 0, 0.5);
+    --focus-ring: #FF9468;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Figtree', 'Trebuchet MS', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { max-width: 100%; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 88px;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 100%);
+    color: #FFF7F3;
+    padding: 56px 20px 48px;
+    text-align: center;
+  }
+
+  .hero-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.92;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    max-width: 480px;
+    margin: 18px auto 0;
+    opacity: 0.96;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 9px 20px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Progress ---------- */
+
+  .progress-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 18px 22px;
+    margin: -28px 0 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+
+  .progress-row .label { color: var(--muted); font-weight: 600; }
+  .progress-row .count { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--callout-orange-bg);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--orange), var(--pink));
+    transition: width 0.4s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill { transition: none; }
+  }
+
+  /* ---------- Phase cards ---------- */
+
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 30px 28px 26px;
+    margin-bottom: 22px;
+  }
+
+  .phase-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .phase-title-group { display: flex; gap: 14px; align-items: flex-start; }
+
+  .phase-num {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fff;
+  }
+
+  .phase[data-phase="1"] .phase-num, .phase[data-phase="3"] .phase-num, .phase[data-phase="5"] .phase-num {
+    background: var(--orange);
+  }
+  .phase[data-phase="2"] .phase-num, .phase[data-phase="4"] .phase-num {
+    background: var(--pink);
+  }
+
+  .phase h2 { font-size: 1.28rem; font-weight: 700; }
+  .phase .phase-sub { color: var(--muted); font-size: 0.93rem; margin-top: 4px; }
+
+  .phase-count {
+    flex: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    padding-top: 8px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 22px 0 4px;
+  }
+
+  .item-list { border-top: 1px solid var(--border); }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .item input[type="checkbox"] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--pink);
+    cursor: pointer;
+  }
+
+  .item input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .item span { font-size: 0.98rem; }
+
+  .item.checked span {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--border);
+  }
+
+  .callout {
+    margin: 18px 0;
+    padding: 16px 18px;
+    border-left: 3px solid;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.93rem;
+  }
+
+  .callout .callout-label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+
+  .callout.orange { background: var(--callout-orange-bg); border-color: var(--callout-orange-border); }
+  .callout.orange .callout-label { color: var(--orange-strong); }
+  .callout.pink { background: var(--callout-pink-bg); border-color: var(--callout-pink-border); }
+  .callout.pink .callout-label { color: var(--pink-strong); }
+
+  .callout p { margin: 0; font-style: italic; }
+
+  /* ---------- Final CTA panel ---------- */
+
+  .cta-panel {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--orange) 100%);
+    color: #FFF7F3;
+    border-radius: 20px;
+    padding: 44px 32px;
+    text-align: center;
+    margin-top: 34px;
+  }
+
+  .cta-panel .eyebrow { opacity: 0.9; }
+
+  .cta-panel h2 {
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .pain-points {
+    list-style: none;
+    padding: 0;
+    margin: 26px auto 0;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pain-points li {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.94rem;
+    text-align: left;
+  }
+
+  .cta-resolution {
+    max-width: 500px;
+    margin: 22px auto 0;
+    font-size: 0.98rem;
+    opacity: 0.97;
+  }
+
+  .cta-button {
+    display: inline-block;
+    margin-top: 26px;
+    background: #FFFFFF;
+    color: var(--pink-strong);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 15px 30px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s ease;
+  }
+
+  .cta-button:hover { transform: translateY(-2px); }
+  .cta-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-button { transition: none; }
+  }
+
+  .cta-footnote {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 480px) {
+    .phase { padding: 24px 18px 20px; }
+    .cta-panel { padding: 34px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Free Resource — From The YouTube Accelerator</span>
+    <h1>Start YouTube The Right Way Today!!</h1>
+    <p>Five phases. Clear steps. No overwhelm. Work through this at your own pace.</p>
+    <span class="badge">100% free — our gift to you</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="progress-panel">
+    <div class="progress-row">
+      <span class="label">Your progress</span>
+      <span class="count"><span id="total-checked">0</span> of 25 completed</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <section class="phase" data-phase="1">
+    <div class="phase-head">
+      <div class="phase-title-group">
+        <div class="phase-num">1</div>
+        <div>
+          <h2>Clarity — know why you're doing this</h2>
+          <div class="phase-sub">Get honest about your motivation before anything else</div>
+        </div>
+      </div>
+      <div class="phase-count"><span class="phase-checked" data-phase-count="1">0</span>/5</div>
+    </div>
+
+    <div class="section-label">Mindset First</div>
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Write down your honest answer to: why do I want to start a YouTube channel? (Not the polished answer, the real one.)</span></label>
+      <label class="item"><input type="checkbox"><span>List 3 things you already know, have lived through, or can teach that someone 5 years behind you would pay to learn.</span></label>
+      <label class="item"><input type="checkbox"><span>Write down your biggest fear about starting. Then write one sentence that challenges it.</span></label>
+    </div>
+
+    <div class="callout orange">
+      <span class="callout-label">Reflection Prompt</span>
+      <p>"What do people come to me for advice about? What do I wish someone had told me 10 years ago?"</p>
+    </div>
+
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Identify whether you want to build an audience, a business, a creative outlet, or all three, be specific.</span></label>
+      <label class="item" style="border-bottom:none;"><input type="checkbox"><span>Commit to a realistic time investment: how many hours per week can you actually give this right now?</span></label>
+    </div>
+  </section>
+
+  <!-- PHASE 2 -->
+  <section class="phase" data-phase="2">
+    <div class="phase-head">
+      <div class="phase-title-group">
+        <div class="phase-num">2</div>
+        <div>
+          <h2>Direction — find your niche and your people</h2>
+          <div class="phase-sub">Get specific about who you're talking to and what about</div>
+        </div>
+      </div>
+      <div class="phase-count"><span class="phase-checked" data-phase-count="2">0</span>/5</div>
+    </div>
+
+    <div class="section-label">Find Your Focus</div>
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Describe your ideal viewer in one sentence: who they are, what they're struggling with, and what they want.</span></label>
+      <label class="item"><input type="checkbox"><span>Search your topic on YouTube. Watch 5 videos. Note what's missing, what's overdone, and where you could add something different.</span></label>
+    </div>
+
+    <div class="callout pink">
+      <span class="callout-label">Niche Test</span>
+      <p>"Can I talk about this topic for 2 years without running out of things to say, and without getting bored?"</p>
+    </div>
+
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Write your channel's one-line purpose: "I help [who] do/feel/achieve [what]."</span></label>
+      <label class="item"><input type="checkbox"><span>Brainstorm 20 video ideas without editing yourself. If you can't get to 20, your niche may be too narrow.</span></label>
+      <label class="item" style="border-bottom:none;"><input type="checkbox"><span>Pick your top 5 video ideas from that list. These are your first 5 videos.</span></label>
+    </div>
+  </section>
+
+  <!-- PHASE 3 -->
+  <section class="phase" data-phase="3">
+    <div class="phase-head">
+      <div class="phase-title-group">
+        <div class="phase-num">3</div>
+        <div>
+          <h2>Setup — get camera-ready without overthinking it</h2>
+          <div class="phase-sub">The minimum you need to actually start recording</div>
+        </div>
+      </div>
+      <div class="phase-count"><span class="phase-checked" data-phase-count="3">0</span>/5</div>
+    </div>
+
+    <div class="section-label">Gear And Channel Basics</div>
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Create your YouTube channel and choose a name that is clear, searchable, and sounds like you, not a brand, a person.</span></label>
+      <label class="item"><input type="checkbox"><span>Record a 2-minute test video on whatever device you own right now. Watch it back. Note one thing to improve, just one.</span></label>
+    </div>
+
+    <div class="callout orange">
+      <span class="callout-label">Important Reminder</span>
+      <p>"Your first 10 videos will not be your best videos. That is not a problem, that is the process. Done is better than perfect."</p>
+    </div>
+
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Sort out your lighting before anything else — a $30 light or a window makes more difference than a new camera.</span></label>
+      <label class="item"><input type="checkbox"><span>Choose a simple editing tool you will actually use: iMovie, CapCut, or DaVinci Resolve are all free.</span></label>
+      <label class="item" style="border-bottom:none;"><input type="checkbox"><span>Write your channel description and upload a profile photo. Your channel should not look empty on day one.</span></label>
+    </div>
+  </section>
+
+  <!-- PHASE 4 -->
+  <section class="phase" data-phase="4">
+    <div class="phase-head">
+      <div class="phase-title-group">
+        <div class="phase-num">4</div>
+        <div>
+          <h2>Launch — publish your first video</h2>
+          <div class="phase-sub">Everything you need to go from recorded to published</div>
+        </div>
+      </div>
+      <div class="phase-count"><span class="phase-checked" data-phase-count="4">0</span>/5</div>
+    </div>
+
+    <div class="section-label">Your First Publish</div>
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Write your video title before you record, it should tell the viewer exactly what they're getting and make them want to click.</span></label>
+      <label class="item"><input type="checkbox"><span>Create a simple thumbnail: your face, a bold 2-3 word text overlay, high contrast. Use Canva if you need a starting point.</span></label>
+    </div>
+
+    <div class="callout pink">
+      <span class="callout-label">Title Formula That Works</span>
+      <p>"[Specific result] for [specific person] — or — The truth about [topic nobody is talking about]"</p>
+    </div>
+
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Write a video description with your main keyword in the first two lines. Add 3-5 relevant tags.</span></label>
+      <label class="item"><input type="checkbox"><span>Set a publish date and treat it like an appointment you cannot cancel. Publish the video on that day regardless of how you feel about it.</span></label>
+      <label class="item" style="border-bottom:none;"><input type="checkbox"><span>Share your first video in one place: one email, one social post, one text to someone who will actually watch it. Then let YouTube do its work.</span></label>
+    </div>
+  </section>
+
+  <!-- PHASE 5 -->
+  <section class="phase" data-phase="5">
+    <div class="phase-head">
+      <div class="phase-title-group">
+        <div class="phase-num">5</div>
+        <div>
+          <h2>Community — you don't grow alone</h2>
+          <div class="phase-sub">The people and support that keep you going past video 3</div>
+        </div>
+      </div>
+      <div class="phase-count"><span class="phase-checked" data-phase-count="5">0</span>/5</div>
+    </div>
+
+    <div class="section-label">Build Your Support System</div>
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Commit to a publishing schedule you can sustain: one video per week or one every two weeks. Consistency beats frequency every time.</span></label>
+      <label class="item"><input type="checkbox"><span>Find one other creator at your level and agree to watch and comment on each other's videos. Accountability changes everything.</span></label>
+    </div>
+
+    <div class="callout orange">
+      <span class="callout-label">The Truth About Growth</span>
+      <p>"Most channels that succeed were made by people who kept going when nothing seemed to be working. The ones who quit at video 8 never found out what video 20 could have done."</p>
+    </div>
+
+    <div class="item-list">
+      <label class="item"><input type="checkbox"><span>Review your analytics after your first 3 videos, not to judge yourself, but to get curious. What did people watch longest? Start there.</span></label>
+      <label class="item"><input type="checkbox"><span>Find your accountability system, whether that's one creator friend checking in weekly or a structured group that keeps you consistent.</span></label>
+      <label class="item" style="border-bottom:none;"><input type="checkbox"><span>Plan your next 4 videos before you need them. A creator who knows what they're making next never loses momentum.</span></label>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="cta-panel">
+    <span class="eyebrow">The YouTube Accelerator</span>
+    <h2>The Checklist Gets You Started. This Gets You Paid.</h2>
+
+    <ul class="pain-points">
+      <li>Publishing without knowing if anyone will ever see it</li>
+      <li>Guessing at your next move with no one to ask</li>
+      <li>Watching months pass with a channel that still isn't making money</li>
+    </ul>
+
+    <p class="cta-resolution">The YouTube Accelerator replaces the guessing with an actual system for content, tech, confidence, and income, built by someone who monetized her first channel in 5 months and her second in 13 weeks.</p>
+
+    <a class="cta-button" href="https://resources.deedeeparadis.com/youtube_coaching_page.html" target="_blank" rel="noopener">See The Accelerator →</a>
+    <span class="cta-footnote">Takes 2 minutes to see if it's the right fit.</span>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var STORAGE_KEY = 'start-youtube-checklist-v1';
+    var checkboxes = Array.prototype.slice.call(document.querySelectorAll('.item input[type="checkbox"]'));
+
+    checkboxes.forEach(function (cb, i) { cb.dataset.idx = i; });
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        /* storage unavailable, continue without persistence */
+      }
+    }
+
+    var state = loadState();
+
+    checkboxes.forEach(function (cb) {
+      if (state[cb.dataset.idx]) {
+        cb.checked = true;
+        cb.closest('.item').classList.add('checked');
+      }
+    });
+
+    function updateCounts() {
+      var total = 0;
+      var byPhase = {};
+
+      checkboxes.forEach(function (cb) {
+        var phase = cb.closest('.phase').getAttribute('data-phase');
+        byPhase[phase] = byPhase[phase] || 0;
+        if (cb.checked) {
+          total++;
+          byPhase[phase]++;
+        }
+      });
+
+      document.getElementById('total-checked').textContent = total;
+      document.getElementById('progress-fill').style.width = (total / 25 * 100) + '%';
+
+      Object.keys(byPhase).forEach(function (phase) {
+        var el = document.querySelector('[data-phase-count="' + phase + '"]');
+        if (el) el.textContent = byPhase[phase];
+      });
+    }
+
+    checkboxes.forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        cb.closest('.item').classList.toggle('checked', cb.checked);
+        var s = loadState();
+        s[cb.dataset.idx] = cb.checked;
+        saveState(s);
+        updateCounts();
+      });
+    });
+
+    updateCounts();
+  })();
+</script>
+
+</body>
+</html>
